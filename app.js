@@ -119,7 +119,7 @@
     clearError();
 
     var email = String(emailInput.value || "").trim().toLowerCase();
-    var kode = String(kodeInput.value || "").trim();
+    var kode = String(kodeInput.value || "").trim().toUpperCase();
     var devId = String(deviceInput.value || "").trim().toUpperCase();
 
     if (!EMAIL_RE.test(email)) {
