@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aktivasi Offline TyranorNext - Portal Access System</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- HEADER BRANDING -->
+    <div class="header-card">
+      <div class="brand-logo">
+        <span>🔑</span> TYN TOKEN VERIFICATION
+      </div>
+      <h1 class="header-title">Aktivasi Offline TyranorNext</h1>
+      <p class="header-subtitle">Masukkan email, kode akses, dan ID Perangkat dari game untuk mendapatkan token verifikasi 10 hari.</p>
+    </div>
+
+    <!-- FORM CARD -->
+    <div class="search-card">
+      <form id="tynForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="emailInput">Alamat Email Terdaftar (@gmail.com):</label>
+          <input type="email" id="emailInput" class="input-field" placeholder="contoh: namamu@gmail.com" maxlength="64" autocomplete="email" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="kodeInput">Kode Akses (10 Karakter):</label>
+          <input type="text" id="kodeInput" class="input-field input-mono" placeholder="RYNXXXXXXX" maxlength="10" autocomplete="off" spellcheck="false" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="deviceInput">ID Perangkat (dari TyranorNext):</label>
+          <input type="text" id="deviceInput" class="input-field input-mono" placeholder="TYN-8F98715C7A83" maxlength="24" autocomplete="off" spellcheck="false" required />
+          <p class="field-hint">Wajib diawali <strong>TYN-</strong>. Salin lewat tombol <strong>Copy ID</strong> di dalam game.</p>
+        </div>
+
+        <button type="submit" id="btnSubmit" class="btn-submit">
+          <span class="spinner" id="btnSpinner"></span>
+          <span id="btnText">AMBIL TOKEN VERIFIKASI</span>
+        </button>
+
+        <div id="alertBox" class="alert-box alert-error"></div>
+      </form>
+    </div>
+
+    <!-- RESULT CARD -->
+    <div id="resultCard" class="result-card">
+      <div class="result-badge">✓ TOKEN BERHASIL DITERBITKAN</div>
+      <h2 class="result-title">Salin Token &amp; Tempel di Game</h2>
+
+      <div class="token-row">
+        <input id="tokenOutput" type="text" class="token-display" readonly value="" />
+        <button id="btnCopyToken" type="button" class="btn-copy">Copy Token</button>
+      </div>
+
+      <p class="result-meta" id="resultMeta"></p>
+    </div>
+
+    <!-- CATATAN PANDUAN -->
+    <div class="static-notes-card">
+      <div class="notes-title"><span>📌</span> Cara Penggunaan:</div>
+      <ol class="notes-list">
+        <li>Buka game di <strong>TyranorNext</strong> lalu klik tombol <strong>Copy ID</strong>.</li>
+        <li>Tempel <strong>ID Perangkat</strong> pada form di atas bersama Email &amp; Kode Akses Anda.</li>
+        <li>Salin <strong>Token Verifikasi</strong> yang muncul, lalu tempel di dalam game.</li>
+        <li>Token ini hanya valid pada perangkat tersebut dan <strong>tidak menyimpan email Anda di file game</strong>.</li>
+      </ol>
+    </div>
+
+    <p class="footer-note">Portal Access System &bull; Rynet</p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
