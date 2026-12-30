@@ -1,4 +1,22 @@
+// ============================================================
+// SAKLAR UTAMA FRONTEND:
+// "yatta" = ON  (tampilkan form normal)
+// "gomen" = OFF (tutup halaman & tampilkan 404)
+// ============================================================
+var PORTAL_STATUS = "gomen";
+
 (function () {
+  var portalMain = document.getElementById("portalMain");
+  var gomenScreen = document.getElementById("gomenScreen");
+  if (String(PORTAL_STATUS).toLowerCase() !== "yatta") {
+    if (portalMain) portalMain.style.display = "none";
+    if (gomenScreen) gomenScreen.style.display = "block";
+    document.title = "404 - Halaman Dinonaktifkan";
+    return;
+  }
+  if (portalMain) portalMain.style.display = "block";
+  if (gomenScreen) gomenScreen.style.display = "none";
+
   var CONFIG = {
     GAS_URL: "https://script.google.com/macros/s/AKfycbx0pCCB1521Zc2kAQuDFlk6tUDzw6jRic7jfU5r0E034Z4TGfd4szSp8JGIcm5fgsnpQw/exec",
     GAME_ID: "RYNET_RVN002",

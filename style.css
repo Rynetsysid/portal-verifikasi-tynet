@@ -317,3 +317,64 @@ body {
     padding: 11px 16px;
   }
 }
+
+/* LAYAR 404 SAKLAR OFF ("gomen") */
+.gomen-card {
+  width: 100%;
+  max-width: 520px;
+  background: var(--bg-card);
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-lg);
+  padding: 44px 28px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.gomen-code {
+  display: inline-block;
+  font-size: 4.5rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -2px;
+  color: var(--primary);
+  background: var(--primary-light);
+  border: 1.5px solid var(--primary-border);
+  border-radius: 16px;
+  padding: 10px 26px;
+  margin-bottom: 22px;
+}
+
+.gomen-jp {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.gomen-romaji {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 18px;
+  letter-spacing: 0.3px;
+}
+
+.gomen-divider {
+  width: 56px;
+  height: 3px;
+  background: #e2e8f0;
+  border-radius: 99px;
+  margin: 0 auto 18px auto;
+}
+
+.gomen-msg {
+  font-size: 0.96rem;
+  color: var(--text-dark);
+  line-height: 1.65;
+}
+
+.gomen-footer {
+  margin-top: 26px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
