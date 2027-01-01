@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generator Token Verifikasi KAG (Yosuga no Sora) - Portal Access System</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #ea580c;
+      --primary-hover: #c2410c;
+      --primary-light: #fff7ed;
+      --primary-border: #ffedd5;
+      --bg-main: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --text-dark: #334155;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-soft: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding: 24px 14px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      margin: auto 0;
+    }
+
+    .header-card {
+      background: var(--bg-card);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 20px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      background: var(--primary-light);
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--primary-border);
+      margin-bottom: 10px;
+    }
+
+    .header-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+      letter-spacing: -0.3px;
+    }
+
+    .header-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .search-card {
+      background: var(--bg-card);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 20px;
+    }
+
+    .form-group { margin-bottom: 16px; }
+
+    .form-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+
+    .input-field:focus {
+      background: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.12);
+    }
+
+    .input-mono {
+      font-family: Consolas, "Courier New", monospace;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 13px 18px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-submit:hover { background: var(--primary-hover); }
+    .btn-submit:active { transform: scale(0.99); }
+    .btn-submit:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .alert-box {
+      display: none;
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .alert-error {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+    }
+
+    .result-card {
+      display: none;
+      background: var(--bg-card);
+      border: 1.5px solid var(--success-border);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .result-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .result-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+
+    .token-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .token-display {
+      flex: 1;
+      padding: 13px 14px;
+      background: #f0fdf4;
+      border: 1.5px dashed #22c55e;
+      border-radius: var(--radius-sm);
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #166534;
+      text-align: center;
+      letter-spacing: 1px;
+      outline: none;
+    }
+
+    .btn-copy {
+      min-width: 112px;
+      padding: 0 16px;
+      background: var(--success);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover { background: #15803d; }
+
+    .result-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .static-notes-card {
+      background: var(--bg-card);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .notes-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .notes-list {
+      padding-left: 18px;
+      font-size: 0.83rem;
+      color: var(--text-dark);
+      line-height: 1.65;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 480px) {
+      .token-row { flex-direction: column; }
+      .btn-copy { padding: 11px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="header-card">
+      <div class="brand-logo">
+        <span>🔑</span> KAG TOKEN VERIFICATION
+      </div>
+      <h1 class="header-title">Aktivasi Kirikiri Advanture Game (KAG)</h1>
+      <p class="header-subtitle">Masukkan email, kode akses, dan ID Perangkat dari game (PC / Kirikiroid2 / TyranorNext) untuk mendapatkan token verifikasi 10 hari.</p>
+    </div>
+
+    <div class="search-card">
+      <form id="kagForm" onsubmit="handleKagSubmit(event)">
+        <div class="form-group">
+          <label class="form-label" for="emailInput">Alamat Email Terdaftar (@gmail.com):</label>
+          <input type="email" id="emailInput" class="input-field" placeholder="contoh: namamu@gmail.com" maxlength="64" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="kodeInput">Kode Akses (10 Karakter):</label>
+          <input type="text" id="kodeInput" class="input-field input-mono" placeholder="RYNXXXXXXX" maxlength="10" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="deviceInput">ID Perangkat (dari Game):</label>
+          <input type="text" id="deviceInput" class="input-field input-mono" placeholder="PC-8F98715C atau AND-A12B34C5" maxlength="24" required />
+          <p class="field-hint">Wajib diawali <strong>PC-</strong> (Windows) atau <strong>AND-</strong> (Kirikiroid2 / TyranorNext).</p>
+        </div>
+
+        <button type="submit" id="btnSubmit" class="btn-submit">
+          <span>AMBIL TOKEN VERIFIKASI</span>
+        </button>
+
+        <div id="alertBox" class="alert-box alert-error"></div>
+      </form>
+    </div>
+
+    <div id="resultCard" class="result-card">
+      <div class="result-badge">✓ TOKEN BERHASIL DITERBITKAN</div>
+      <h2 class="result-title">Salin Token &amp; Tempel di Game</h2>
+
+      <div class="token-row">
+        <input id="tokenOutput" type="text" class="token-display" readonly value="" />
+        <button id="btnCopyToken" type="button" class="btn-copy" onclick="copyToken()">Copy Token</button>
+      </div>
+
+      <p class="result-meta" id="resultMeta"></p>
+    </div>
+
+    <div class="static-notes-card">
+      <div class="notes-title"><span>📌</span> Cara Penggunaan:</div>
+      <ol class="notes-list">
+        <li>Buka game <strong>Yosuga no Sora</strong> (PC / Kirikiroid2 / TyranorNext) dan lihat <strong>ID Perangkat</strong> Anda.</li>
+        <li>Masukkan <strong>ID Perangkat</strong> pada form di atas bersama Email &amp; Kode Akses Anda.</li>
+        <li>Salin <strong>Token Verifikasi</strong> yang muncul, lalu tempel di dalam game.</li>
+        <li>Token ini hanya valid pada perangkat tersebut dan <strong>tidak menyimpan email Anda di file game</strong>.</li>
+      </ol>
+    </div>
+
+    <p class="footer-note">Game ID: RYNET_VN003 • Portal Access System Rynet</p>
+  </div>
+
+  <script>
+    var GAS_URL = 'https://script.google.com/macros/s/AKfycbx0pCCB1521Zc2kAQuDFlk6tUDzw6jRic7jfU5r0E034Z4TGfd4szSp8JGIcm5fgsnpQw/exec';
+    var GAME_ID = 'RYNET_VN003';
+
+    function showError(msg) {
+      var alertBox = document.getElementById('alertBox');
+      alertBox.textContent = msg;
+      alertBox.style.display = 'block';
+      document.getElementById('resultCard').style.display = 'none';
+    }
+
+    function callGasJsonp(params, onSuccess, onError) {
+      var cbName = '__rn_kag_' + Date.now();
+      var script = document.createElement('script');
+      var timeout = setTimeout(function () {
+        cleanup();
+        onError('Koneksi ke server timeout. Silakan coba lagi.');
+      }, 15000);
+
+      function cleanup() {
+        clearTimeout(timeout);
+        if (script.parentNode) script.parentNode.removeChild(script);
+        try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+      }
+
+      window[cbName] = function (data) {
+        cleanup();
+        onSuccess(data);
+      };
+
+      var qs = Object.keys(params).map(function (k) {
+        return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]);
+      }).join('&');
+      script.src = GAS_URL + '?' + qs + '&callback=' + encodeURIComponent(cbName);
+      script.onerror = function () {
+        cleanup();
+        onError('Gagal menghubungi server verifikasi.');
+      };
+      document.body.appendChild(script);
+    }
+
+    function handleKagSubmit(e) {
+      e.preventDefault();
+      var email = document.getElementById('emailInput').value.trim().toLowerCase();
+      var kode = document.getElementById('kodeInput').value.trim().toUpperCase();
+      var dev = document.getElementById('deviceInput').value.trim().toUpperCase();
+      var btn = document.getElementById('btnSubmit');
+
+      if (!/^[a-z0-9](?!.*\.\.)[a-z0-9.]{4,28}[a-z0-9]@gmail\.com$/.test(email)) {
+        return showError('Format email @gmail.com tidak valid.');
+      }
+      if (!/^RYN[A-Za-z0-9]{7}$/.test(kode)) {
+        return showError('Kode akses harus 10 karakter diawali RYN.');
+      }
+      if (!/^(PC|AND)-[A-Z0-9]{8,20}$/.test(dev)) {
+        return showError('ID Perangkat harus diawali PC- atau AND-.');
+      }
+
+      document.getElementById('alertBox').style.display = 'none';
+      btn.disabled = true;
+      btn.querySelector('span').textContent = 'MEMVERIFIKASI...';
+
+      callGasJsonp(
+        {
+          action: 'verify_kag',
+          game: GAME_ID,
+          email_user: email,
+          kode_akses: kode,
+          id_device: dev
+        },
+        function (res) {
+          btn.disabled = false;
+          btn.querySelector('span').textContent = 'AMBIL TOKEN VERIFIKASI';
+          if (!res || res.ok !== true) {
+            return showError((res && res.message) ? res.message : 'Verifikasi gagal.');
+          }
+          document.getElementById('tokenOutput').value = res.token;
+          var expText = res.expires_at ? new Date(res.expires_at).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '10 hari';
+          document.getElementById('resultMeta').innerHTML =
+            'Berlaku untuk ID: <strong>' + res.id_device + '</strong> • Aktif hingga <strong>' + expText + '</strong>';
+          document.getElementById('resultCard').style.display = 'block';
+        },
+        function (errMsg) {
+          btn.disabled = false;
+          btn.querySelector('span').textContent = 'AMBIL TOKEN VERIFIKASI';
+          showError(errMsg);
+        }
+      );
+    }
+
+    function copyToken() {
+      var input = document.getElementById('tokenOutput');
+      var btn = document.getElementById('btnCopyToken');
+      input.select();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(input.value);
+        } else {
+          document.execCommand('copy');
+        }
+      } catch (e) {}
+      btn.textContent = 'Tersalin!';
+      setTimeout(function () { btn.textContent = 'Copy Token'; }, 1800);
+    }
+  </script>
+</body>
+</html>
